@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <h1>Customer's Information</h1>
+    <p>Customer's details about our service.</p>
+    <form action="/customer_details/add_customer_details/" method="POST">
+        {% csrf_token %}
+        <div class="mb-3 mt-3">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-primarty">Submit</button>
+    </form>
+
+<hr>
+
+    <table class="table table-striped table-bordered border-primary">
+    <thead>
+        <tr>
+            <th>Customer's Name</th>
+            <th>Phone Number</th>
+            <th>Payment Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for x in customer_detail %}
+        <tr>
+            <td>{{ x.customer_name }}</td>
+            <td>{{ x.phone_number }}</td>
+            <td>{{ x.payment_type }}</td>
+            <td>{{ x.amount }}</td>
+            <td>{{ x.date }}</td>
+            <td><a class="btn btn-warning" href="{% url 'edit_customer_details' x.id %}">Edit</a> <a class="btn btn-danger" href="{% url 'delete_customer_details' x.id %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<form method="POST">
+
+        {% csrf_token %}
+        <div class="mb-3 mt-3">
+            <label for="cus_name" class="form-label">Customer's Name:</label>
+            <input type="text" class="form-control" id="cus_name" value="{{ cus_name }}"
+                   placeholder="{{ customer_details.customer_name }}" name="cus_name">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="p_number" class="form-label">Phone number:</label>
+            <input type="text" class="form-control" id="p_number" value="{{ p_number }}"
+                   placeholder="{{ customer_details.phone_number }}" name="p_number">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="p_type" class="form-label">Payment Type:</label>
+            <input type="text" class="form-control" id="p_type" value="{{ p_type }}"
+                   placeholder="{{ customer_details.payment_type }}" name="p_type">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="amount" class="form-label">Enter Amount:</label>
+            <input type="text" class="form-control" id="amount" value="{{ amount }}"
+                   placeholder="{{ customer_details.amount }}" name="amount">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="date" class="form-label">Enter Date:</label>
+            <input type="text" class="form-control" id="date" value="{{ date }}"
+                   placeholder="{{ customer_details.date }}" name="date">
+        </div>
+        <button type="submit" class="btn btn-primarty">Submit</button>
+    </form>
+
+
+{% endblock%}

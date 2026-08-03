@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<h1>Rider's Information </h1>
+    <p>List of all rider's details.</p>
+
+        <form action="/add_rider_details/" method="POST">
+                {% csrf_token %}
+                <div class="mb-3 mt-3">
+                    <label for="ride_name" class="form-label">Rider's Name:</label>
+                    <input type="text" class="form-control" id="ride_name"
+                           placeholder="Enter Rider's Name" name="ride_name">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="ride_gender" class="form-label">Rider Gender:</label>
+                    <input type="text" class="form-control" id="ride_gender"
+                           placeholder="Enter Rider's Gender" name="ride_gender">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="ride_id" class="form-label">Rider ID:</label>
+                    <input type="text" class="form-control" id="ride_id"
+                           placeholder="Enter Rider's ID" name="ride_id">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="ride_location" class="form-label">Rider's Location:</label>
+                    <input type="text" class="form-control" id="ride_location"
+                           placeholder="Enter Rider's Location" name="ride_location">
+                </div>
+                 <div class="mb-3 mt-3">
+                    <label for="ride_tracking_code" class="form-label">Rider's Tracking Code:</label>
+                    <input type="text" class="form-control" id="ride_tracking_code"
+                           placeholder="Enter Rider's Tracking Code" name="ride_tracking_number">
+                </div>
+                <button type="submit" class="btn btn-primarty">Submit</button>
+        </form>
+
+        <hr>
+
+        <table class="table table-striped table-bordered border-primary">
+          <thead>
+            <tr>
+                <th>Rider's Name</th>
+                <th>Rider's Gender</th>
+                <th>Rider's ID</th>
+                <th>Rider's Location</th>
+                <th>Rider's Tracking Code</th>
+                <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for x in rider_detail %}
+            <tr>
+                <td>{{ x.rider_name }}</td>
+                <td>{{ x.rider_gender }}</td>
+                <td>{{ x.rider_id }}</td>
+                <td>{{ x.rider_location }}</td>
+                <td>{{ x.rider_tracking_code }}</td>
+                <td><a class="btn btn-warning" href="{% url 'edit_rider_details' x.id %}">Edit</a> <a class="btn btn-danger" href="{% url 'delete_rider_details' x.id %}">Delete</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        {% endblock %}

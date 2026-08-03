@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <h1>Product</h1>
+    <p>Register Your Company's product here </p>
+    <form action="/product/add_product/" method="POST">
+        {% csrf_token %}
+        <div class="mb-3 mt-3">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-primarty">Submit</button>
+    </form>
+<hr/>
+
+
+    <table class="table table-striped table-bordered border-primary">
+    <thead>
+    <tr>
+        <th>Company's Name</th>
+        <th>Company's Location</th>
+        <th>Product Type</th>
+        <th>Company's Email</th>
+        <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+
+{% for x in products %}
+    <tr>
+        <td>{{ x.company_name }}</td>
+        <td>{{ x.company_location }}</td>
+        <td>{{ x.product_type }}</td>
+        <td>{{ x.company_email }}</td>
+        <td><a class="btn btn-warning" href="{% url 'edit_product' x.id %}">Edit</a> <a class="btn btn-danger" href="{% url 'delete_product' x.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+     </table>
+{% endblock %}

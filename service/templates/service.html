@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1>Services</h1>
+   <p>Register Your Company's product here </p>
+    <form action="/service/add_service/" method="POST">
+        {% csrf_token %}
+        <div class="mb-3 mt-3">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-primarty">Submit</button>
+    </form>
+
+<hr/>
+
+<table class="table table-striped table-bordered border-primary">
+  <thead>
+    <tr>
+        <th>Service Name</th>
+        <th>Service Type</th>
+        <th>Service Class</th>
+        <th>Service Model</th>
+        <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for x in services %}
+    <tr>
+        <td>{{ x.service_name }}</td>
+        <td>{{ x.service_type }}</td>
+        <td>{{ x.service_class }}</td>
+        <td>{{ x.service_model }}</td>
+        <td><a class="btn btn-warning" href="{% url 'edit_service' x.id %}">Edit</a> <a class="btn btn-danger" href="{% url 'delete_service' x.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

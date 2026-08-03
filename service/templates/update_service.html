@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3 mt-3">
+            <label for="s_name" class="form-label">Service's Name:</label>
+            <input type="text" class="form-control" id="s_name" value="{{ service_name }}"
+                   placeholder="{{ service.service_name }}" name="s_name">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="s_type" class="form-label">Service Type:</label>
+            <input type="text" class="form-control" id="s_type" value="{{ service_type }}"
+                   placeholder="{{ service.service_type }}" name="s_type">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="s_class" class="form-label">Service class:</label>
+            <input type="text" class="form-control" id="s_class" value="{{ service_class }}"
+                   placeholder="{{ service.service_class }}" name="s_class">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="s_model" class="form-label">Service Model:</label>
+            <input type="text" class="form-control" id="s_model" value="{{ service_model }}"
+                   placeholder="{{ service.service_model }}" name="s_model">
+        </div>
+        <button type="submit" class="btn btn-primarty">Update</button>
+    </form>
+{% endblock %}

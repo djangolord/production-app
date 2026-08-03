@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3 mt-3">
+            <label for="f_name" class="form-label">First Name:</label>
+            <input type="text" class="form-control" id="f_name" value="{{ first_name }}"
+                   placeholder="{{ contact.first_name }}" name="f_name">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="l_name" class="form-label">Last Name:</label>
+            <input type="text" class="form-control" id="l_name" value="{{ last_name }}"
+                   placeholder="{{ contact.last_name }}" name="l_name">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="phone_number" class="form-label">Phone number:</label>
+            <input type="tel" class="form-control" id="phone_number" value="{{ phone_number }}"
+                   placeholder="{{ contact.phone_number }}" name="phone_number">
+        </div>
+        <button type="submit" class="btn btn-primarty">Update</button>
+</form>
+{% endblock %}

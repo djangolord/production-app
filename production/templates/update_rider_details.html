@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+        <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3 mt-3">
+                    <label for="ride_name" class="form-label">Rider's Name:</label>
+                    <input type="text" class="form-control" id="ride_name" value="{{ rider_name }}"
+                           placeholder="{{ rider_details.rider_name }}" name="ride_name">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="ride_gender" class="form-label">Rider Gender:</label>
+                    <input type="text" class="form-control" id="ride_gender" value="{{ rider_gender }}"
+                           placeholder="{{ rider_details.rider_gender }}" name="ride_gender">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="ride_id" class="form-label">Rider ID:</label>
+                    <input type="text" class="form-control" id="ride_id" value="{{ rider_id }}"
+                           placeholder="{{ rider_details.rider_id }}" name="ride_id">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="ride_location" class="form-label">Rider's Location:</label>
+                    <input type="text" class="form-control" id="ride_location" value="{{ rider_location }}"
+                           placeholder="{{ rider_details.rider_location }}" name="ride_location">
+                </div>
+                 <div class="mb-3 mt-3">
+                    <label for="ride_tracking_code" class="form-label">Rider's Tracking Code:</label>
+                    <input type="text" class="form-control" id="ride_tracking_code" value="{{ rider_tracking_code }}"
+                           placeholder="{{ rider_details.rider_tracking_code }}" name="ride_tracking_number">
+                </div>
+                <button type="submit" class="btn btn-primarty">Update</button>
+        </form>
+
+{% endblock %}

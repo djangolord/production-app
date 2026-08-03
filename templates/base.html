@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>base</title>
+                     <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="app_body">
+    <div class="container">
+        {% if user.is_authenticated %}
+        <div class="btn-group">
+            <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="/contact/contact/">Contacts</a>
+            </button>
+            <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="/service/service/">Services</a>
+            <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="/product/product/">Products</a>
+            </button>
+            <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="/logistic/logistic/">Logistics</a>
+            </button>
+            <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="/customer_details/customer_details/">Customer's Details</a>
+            </button>
+            <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="/pro_details/pro_details/">Pro's Details</a>
+            </button>
+             <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="/rider_details/">Rider Details</a>
+             </button>
+                <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-item" href="{% url 'logout' %}">Log Out</a>
+             </button>
+        </div>
+        {% else %}
+            <div class="btn-group">
+                <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="dropdown-item" href="/">Home</a>
+                </button>
+                <button type="button" class="btn btn-warning" data-bs-toggle="dropdown" aria-expanded="false">
+                <a class="dropdown-item" href="/accounts/login/">Login</a>
+                </button>
+                <button type="button" class="btn btn-success" data-bs-toggle="dropdown" aria-expanded="false">
+                <a class="dropdown-item" href="/accounts/register/">Sign Up</a>
+                </button>
+            </div>
+        {% endif %}
+    </div>
+    <div>
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+</body>
+</html>

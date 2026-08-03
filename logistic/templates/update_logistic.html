@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+ <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3 mt-3">
+            <label for="customer_name" class="form-label">Customer's name:</label>
+            <input type="text" class="form-control" id="customer_name" value="{{ customer_name }}"
+                   placeholder="{{ logistic.customer_name }}" name="customer_name">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="package" class="form-label">Package:</label>
+            <input type="text" class="form-control" id="package" value="{{ package }}"
+                   placeholder="{{ logistic.package }}" name="package">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="price" class="form-label">Price:</label>
+            <input type="text" class="form-control" id="price" value="{{ price }}"
+                   placeholder="{{ logistic.price }}" name="price">
+        </div>
+        <div class="mb-3 mt-3">
+            <label for="date_delivered" class="form-label">Date Delivered:</label>
+            <input type="text" class="form-control" id="date_delivered" value="{{ date_delivered }}"
+                   placeholder="{{ logistic.date_delivered }}" name="date_delivered">
+        </div>
+        <button type="submit" class="btn btn-primarty">Update</button>
+    </form>
+{% endblock %}

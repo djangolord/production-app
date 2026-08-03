@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<h1>Logistic</h1>
+<p>Welcome to our logistic service...</p>
+
+    <form action="/logistic/add_logistic/" method="POST">
+        {% csrf_token %}
+        <div class="mb-3 mt-3">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-primarty">Submit</button>
+    </form>
+
+
+    <table class="table table-striped table-bordered border-primary">
+    <thead>
+    <tr>
+        <th>Customer name</th>
+        <th>Package</th>
+        <th>Price</th>
+        <th>Delivery Date</th>
+        <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for x in logistics %}
+    <tr>
+        <td>{{ x.customer_name }}</td>
+        <td>{{ x.package }}</td>
+        <td>{{ x.price }}</td>
+        <td>{{ x.date_delivered }}</td>
+        <td><a class="btn btn-warning" href="{% url 'edit_logistic' x.id %}">Edit</a> <a class="btn btn-danger" href="{% url 'delete_logistic' x.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
